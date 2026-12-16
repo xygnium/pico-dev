@@ -1,5 +1,10 @@
 # Temp-Logger UDP Download Protocol (v1.2)
 
+> **Planned change:** the attic Pico will push its data to logserv the way
+> esp32-dev/ambient does, replacing the pull model described here. Until that
+> is built, this document describes current behavior. See ../attic/BG-FARS.md,
+> "Data offload (planned)".
+
 ## Design assumptions carried over from discussion
 - There is exactly one collector (receiver) for this device, always. The protocol does not need to support multiple, replaceable, or amnesiac receivers — the logger trusts its own bookkeeping rather than anything a REQUEST might assert about the receiver's position.
 - Each reading is self-identifying: `(sensor_id, timestamp)` is unique and never collides, because the RTC is battery-backed and time inconsistencies are validated/handled downstream.

@@ -1,5 +1,10 @@
 # temp-sense Operator's Manual
 
+> **Planned change:** the attic Pico will push its data to logserv the way
+> esp32-dev/ambient does, replacing the pull model described here. Until that
+> is built, this document describes current behavior. See ../attic/BG-FARS.md,
+> "Data offload (planned)".
+
 A Pico W reads up to 20 DS18B20 probes on a shared 1-Wire bus at a fixed
 interval (5s today — see "Sample rate & retention"), timestamps each
 reading against a battery-backed DS3231 RTC, and logs to a ring buffer on
